@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Available Rides - LoopRide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🚗 Available Rides</h1>
+    <p class="tagline">Find a smart ride near you</p>
+
+    <div id="ridesContainer" class="form-box">
+      <!-- Ride listings will appear here -->
+    </div>
+
+    <footer>
+      <p>Made with 💚 for New Zealand passengers — © 2025 LoopRide</p>
+    </footer>
+  </div>
+
+  <script>
+    const ridesContainer = document.getElementById('ridesContainer');
+    const rides = JSON.parse(localStorage.getItem('rides')) || [];
+
+    if (rides.length === 0) {
+      ridesContainer.innerHTML = '<p>No rides available right now.</p>';
+    } else {
+      rides.forEach((ride, index) => {
+        const rideBox = document.createElement('div');
+        rideBox.className = 'ride-box';
+        rideBox.innerHTML = `
+          <p><strong>Driver:</strong> ${ride.driverName}</p>
+          <p><strong>From:</strong> ${ride.pickup}</p>
+          <p><strong>To:</strong> ${ride.drop}</p>
+          <p><strong>Date/Time:</strong> ${ride.datetime}</p>
+          <p><strong>Seats:</strong> ${ride.seats}</p>
+          <button onclick="bookRide(${index})">Book Ride</button>
+        `;
+        ridesContainer.appendChild(rideBox);
+      });
+    }
+
+    function bookRide(index) {
+      alert(✅ Ride booked with ${rides[index].driverName}!);
+    }
+  </script>
+</body>
+</html>

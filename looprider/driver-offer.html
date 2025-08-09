@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Driver Offer Ride</title>
+</head>
+<body>
+  <h2>Driver Offer a Ride</h2>
+  <form id="offerForm">
+    <label>
+      Driver Name:<br />
+      <input type="text" id="driverName" required />
+    </label>
+    <br /><br />
+    <label>
+      Car Number:<br />
+      <input type="text" id="carNumber" required />
+    </label>
+    <br /><br />
+    <label>
+      Pickup Location:<br />
+      <input type="text" id="pickup" required />
+    </label>
+    <br /><br />
+    <label>
+      Destination:<br />
+      <input type="text" id="destination" required />
+    </label>
+    <br /><br />
+    <label>
+      Date & Time:<br />
+      <input type="datetime-local" id="datetime" required />
+    </label>
+    <br /><br />
+    <label>
+      Price ($):<br />
+      <input type="number" id="price" min="0" required />
+    </label>
+    <br /><br />
+    <button type="submit">Offer Ride</button>
+  </form>
+
+  <div id="confirmation" style="margin-top:20px; color: green;"></div>
+
+  <script>
+    document.getElementById('offerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const driverName = document.getElementById('driverName').value.trim();
+      const carNumber = document.getElementById('carNumber').value.trim();
+      const pickup = document.getElementById('pickup').value.trim();
+      const destination = document.getElementById('destination').value.trim();
+      const datetime = document.getElementById('datetime').value;
+      const price = document.getElementById('price').value;
+
+      if (!driverName || !carNumber || !pickup || !destination || !datetime || !price) {
+        alert('Please fill in all fields!');
+        return;
+      }
+
+      const confirmationDiv = document.getElementById('confirmation');
+      confirmationDiv.innerHTML = `
+        <h3>Ride Offered Successfully!</h3>
+        <p><strong>Driver:</strong> ${driverName}</p>
+        <p><strong>Car Number:</strong> ${carNumber}</p>
+        <p><strong>Pickup:</strong> ${pickup}</p>
+        <p><strong>Destination:</strong> ${destination}</p>
+        <p><strong>Date & Time:</strong> ${new Date(datetime).toLocaleString()}</p>
+        <p><strong>Price:</strong> $${price}</p>
+      `;
+
+      this.reset();
+    });
+  </script>
+</body>
+</html>
